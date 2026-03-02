@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>4) Сравнение управления: baseline vs NN</h2>
+
+<div class="card">
+  <button class="primary" id="btnRun">Запустить сравнение</button>
+  <div id="out" class="small"></div>
+</div>
+
+<div class="row">
+  <div class="card" style="flex:1;">
+    <h3>Траектории</h3>
+    <img id="trajImg"
+         src=""
+         style="width:100%; border-radius:10px; border:1px solid #eee; display:none;" />
+    <p id="trajHint" class="small">Пока нет картинки. Нажми “Запустить сравнение”.</p>
+  </div>
+
+  <div class="card" style="flex:1;">
+    <h3>Ошибка (distance до цели)</h3>
+    <img id="errImg"
+         src=""
+         style="width:100%; border-radius:10px; border:1px solid #eee; display:none;" />
+    <p id="errHint" class="small">Пока нет картинки. Нажми “Запустить сравнение”.</p>
+  </div>
+</div>
+
+<p class="small">
+  Картинки также сохраняются в <b>results/</b>.
+</p>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='sim.js') }}"></script>
+{% endblock %}

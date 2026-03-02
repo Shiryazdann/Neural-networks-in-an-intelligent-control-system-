@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>3) Обучение MLP (Python/TensorFlow)</h2>
+
+<div class="card">
+  <p class="small">
+    Нажми кнопку — модель обучится и сохранится в <b>models/</b>, а график loss появится в <b>results/train_loss.png</b>.
+    Картинка ниже обновится автоматически сразу после обучения.
+  </p>
+
+  <button class="primary" id="btnTrain">Обучить MLP (Python)</button>
+  <p id="status" class="small"></p>
+
+  <p class="small">
+    Статус модели:
+    {% if model_loaded %}<span class="badge">MODEL LOADED</span>
+    {% else %}<span class="badge">MODEL NOT LOADED</span>{% endif %}
+  </p>
+</div>
+
+<div class="card">
+  <h3>График обучения (Loss)</h3>
+  <img id="lossImg"
+       src=""
+       alt="Loss plot"
+       style="width:100%; max-width:900px; border-radius:10px; border:1px solid #eee; display:none;" />
+  <p id="lossHint" class="small">Пока нет картинки. Нажми “Обучить”.</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function setLossImage() {
+  const img = document.getElementById("lossImg");
+  const hint = document.getElementById("lossHint");
+
+  // cache-bust чтобы сразу показывало новую картинку
+  const url = "/results/train_loss.png?t=" + Date.now();
+  img.src = url;
+  img.style.display = "block";
+  hint.style.display = "none";
+}
+
+// при открытии страницы: если картинка уже есть — показать сразу
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const r = await fetch("/results/train_loss.png", { method: "HEAD" });
+    if (r.ok) setLossImage();
+  } catch (e) {
+    // игнор
+  }
+});
+
+document.getElementById("btnTrain").onclick = async () => {
+  const st = document.getElementById("status");
+  st.innerText = "Обучение...";
+
+  const res = await fetch("/api/train_mlp", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({})
+  });
+
+  const j = await res.json();
+  st.innerText = "Готово. model_loaded=" + j.model_loaded;
+
+  // сразу показать/обновить loss картинку
+  setLossImage();
+};
+</script>
+{% endblock %}

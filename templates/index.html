@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Реализация результатов применения нейронных сетей в интеллектуальной системе управления</h2>
+
+<div class="card">
+  <p><b>Схема:</b> RS (карта) → NN (MLP, Python) → u (управление) → траектория БПЛА</p>
+  <p class="small">Статус модели: 
+    {% if model_loaded %}<span class="badge">MODEL LOADED</span>
+    {% else %}<span class="badge">MODEL NOT LOADED</span>{% endif %}
+  </p>
+</div>
+
+<div class="card">
+  <h3>Что будет представлено</h3>
+  <ol>
+    <li>Карта со спутником</li>
+    <li>Математическая модель БПЛА</li>
+    <li>Обучение MLP (loss)</li>
+    <li>Сравнение baseline vs NN + % улучшения</li>
+    <li>Выводы</li>
+  </ol>
+</div>
+{% endblock %}

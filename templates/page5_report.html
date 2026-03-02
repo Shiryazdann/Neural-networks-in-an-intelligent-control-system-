@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>5) Итоговый отчёт (ИСУ + нейросеть)</h2>
+
+<div class="hero">
+  <div>
+    <div class="kicker">Интеллектуальная система управления</div>
+    <h1 class="title">UAV Control + MLP (Python)</h1>
+    <p class="subtitle">
+      RS (спутниковая карта) → нейросеть (MLP) → управляющее воздействие <b>u</b> → траектория БПЛА.
+    </p>
+    <div class="pill-row">
+      <span class="pill" id="pillModel">MODEL: неизвестно</span>
+      <span class="pill" id="pillData">RESULTS: неизвестно</span>
+    </div>
+  </div>
+  <div class="hero-box">
+    <div class="hero-metric">
+      <div class="label">Улучшение точности</div>
+      <div class="value" id="mImprove">—%</div>
+      <div class="hint">по финальной ошибке distance-to-goal</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card nice">
+    <h3>Ключевые результаты</h3>
+    <div class="metrics">
+      <div class="metric">
+        <div class="label">Ошибка baseline (финал)</div>
+        <div class="value" id="mBaseErr">—</div>
+      </div>
+      <div class="metric">
+        <div class="label">Ошибка NN (финал)</div>
+        <div class="value" id="mNNErr">—</div>
+      </div>
+      <div class="metric">
+        <div class="label">Параметры симуляции</div>
+        <div class="value" id="mParams">—</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="btnRefresh">Обновить данные</button>
+      <a class="btn" href="/page4_compare">Перейти к сравнению</a>
+    </div>
+
+    <div class="note" id="noteEmpty" style="display:none;">
+      Сравнение ещё не запускалось. Перейди на страницу 4 и нажми “Запустить сравнение”.
+    </div>
+  </div>
+
+  <div class="card nice">
+    <h3>Архитектура (логика IBS)</h3>
+    <div class="diagram">
+      <div class="node">RS (карта)</div>
+      <div class="arrow">→</div>
+      <div class="node">MLP (регрессия)</div>
+      <div class="arrow">→</div>
+      <div class="node">u (поворот)</div>
+      <div class="arrow">→</div>
+      <div class="node">БПЛА</div>
+    </div>
+    <p class="small">
+      <b>Вход MLP:</b> [dx, dy, ψ] относительно цели.<br>
+      <b>Выход:</b> u = Δψ (управляющее воздействие).
+    </p>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card nice">
+    <h3>Графики (для презентации)</h3>
+
+    <div class="img-grid">
+      <div class="img-card">
+        <div class="img-title">График обучения (Loss)</div>
+        <img id="imgLoss" class="img" alt="loss" />
+        <div class="img-links">
+          <a class="link" id="lnkLoss" target="_blank">Открыть</a>
+        </div>
+      </div>
+
+      <div class="img-card">
+        <div class="img-title">Траектории baseline vs NN</div>
+        <img id="imgTraj" class="img" alt="traj" />
+        <div class="img-links">
+          <a class="link" id="lnkTraj" target="_blank">Открыть</a>
+        </div>
+      </div>
+
+      <div class="img-card">
+        <div class="img-title">Ошибка distance-to-goal</div>
+        <img id="imgErr" class="img" alt="err" />
+        <div class="img-links">
+          <a class="link" id="lnkErr" target="_blank">Открыть</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="small">
+      Если какая-то картинка не появилась — сначала запусти обучение (страница 3) и сравнение (страница 4).
+    </p>
+  </div>
+
+  
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='report.js') }}"></script>
+{% endblock %}

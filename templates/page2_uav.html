@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>2) БПЛА: визуальная симуляция</h2>
+
+<div class="row">
+  <div class="card" style="min-width:320px;">
+    <p class="small">
+      Здесь видно движение БПЛА и направление (ψ).<br>
+      <b>Baseline</b> — шумное управление.<br>
+      <b>NN</b> — управление через нейросеть (если модель обучена).
+    </p>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="primary" id="btnBase">Старт Baseline</button>
+      <button class="primary" id="btnNN">Старт NN</button>
+      <button id="btnStop">Stop</button>
+      <button id="btnReset">Reset</button>
+    </div>
+
+    <hr>
+
+    <div class="small" id="telemetry">
+      x: 0<br>
+      y: 0<br>
+      ψ: 0<br>
+      u: 0<br>
+      error: 0
+    </div>
+
+    <hr>
+
+    <p class="small">
+      Цель фиксированная: (10, 6). Масштаб: 1 ед. = 20 px.
+    </p>
+  </div>
+
+  <div class="card" style="flex:1;">
+    <canvas id="scene" width="900" height="520" style="width:100%; border-radius:10px; border:1px solid #eee;"></canvas>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='uav_viz.js') }}"></script>
+{% endblock %}
